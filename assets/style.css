@@ -793,3 +793,16 @@ html {
 .article-content .letter-seat-row h4 {
   margin: 0;
 }
+
+/* ============================================================
+   BOOK COVER — full-width at the head of the online reader
+   (the PDF uses the generator's own full-size cover page instead)
+   ============================================================ */
+.article-content .article-cover { margin: 0 0 18px; }
+.article-content .article-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border, #3a3f52);
+}
