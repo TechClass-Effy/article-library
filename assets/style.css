@@ -769,3 +769,27 @@ html {
   border: 1px solid var(--border, #3a3f52);
   border-radius: 4px;
 }
+
+/* ============================================================
+   ILLUMINATED LETTER SEATS — subsection openings (2026-11-19)
+   Rule two: the heading's bottom sits flush on the letter's bottom
+   line (flex-end); the body continues below at full width.
+   ============================================================ */
+.article-content .letter-seat-row, .letter-seat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin: 26px 0 12px;
+}
+.article-content .letter-seat-row .letter-plate, .letter-plate {
+  width: 118px;
+  height: auto;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  border: 1px solid var(--border, #3a3f52);
+}
+.article-content .letter-seat-row h2,
+.article-content .letter-seat-row h3,
+.article-content .letter-seat-row h4 {
+  margin: 0;
+}
