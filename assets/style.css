@@ -754,3 +754,18 @@ html {
     max-height: 130px;
   }
 }
+/* ============================================================
+   ILLUMINATED SPECIAL PAGES — seated section openings (2026-11-18)
+   The special-page div is full-bleed in the PDF download (named page,
+   zero margins) and reads inline in the web reader.
+   ============================================================ */
+.article-content .special-page, .special-page {
+  margin: 28px 0;
+}
+.article-content .special-image, .special-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border, #3a3f52);
+  border-radius: 4px;
+}
