@@ -806,3 +806,45 @@ html {
   border-radius: 6px;
   border: 1px solid var(--border, #3a3f52);
 }
+
+/* ============================================================
+   LETTER SEATS — one uniform heading scale for all subsection seats
+   (h2-carried seats previously rendered centered at the chapter size,
+   taller than the h3 seats beside the same size plates)
+   ============================================================ */
+.article-content .letter-seat-row .chapter-title,
+.article-content .letter-seat-row h2 {
+  font-size: 20px;
+  text-align: left;
+  border-bottom: none;
+  font-weight: 700;
+}
+.article-content .letter-seat-row ::first-letter {
+  font-size: inherit;
+}
+
+/* ============================================================
+   BOOK ONLY — every chapter-title h2 at the subsection scale
+   (the 98 bare ones previously rendered 32px centered; the
+   standing convention is one head scale) — scoped by the
+   reader's data-article-id so other articles are untouched.
+   ============================================================ */
+body[data-article-id="the-christ-of-scripture-book"] h2.chapter-title {
+  font-size: 20px;
+  text-align: left;
+  border-bottom: none;
+}
+body[data-article-id="the-christ-of-scripture-book"] h2.chapter-title::first-letter {
+  font-size: inherit;
+}
+/* the entry you return to when clicking the back button briefly glows */
+.contents-flash {
+  background: rgba(198, 161, 94, 0.35);
+  border-radius: 3px;
+}
+
+/* the in-content ⤴ back arrows are for the printed/digital PDF only;
+   the online reader uses the floating back button instead */
+@media screen {
+  .seat-back { display: none; }
+}

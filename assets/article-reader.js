@@ -41,6 +41,7 @@ async function loadCurrentArticle() {
   document.title = `${meta.title} — Article Library`
   document.getElementById('article-title').textContent = meta.title
   document.getElementById('article-date').textContent = meta.date || ''
+  document.body.dataset.articleId = articleId
 
   const content = await loadArticleContent(articleId)
   if (content) {
@@ -127,6 +128,7 @@ function updateReadingProgress() {
 
 // Only run on article pages
 if (document.getElementById('article-container')) {
+  trackContentsClicks()
   window.addEventListener('scroll', updateReadingProgress, { passive: true })
   window.addEventListener('resize', updateReadingProgress)
   window.addEventListener('scroll', toggleBackToTop, { passive: true })
@@ -149,6 +151,34 @@ function toggleBackToTop() {
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// ============================================================
+//  Back Button — returns to the reader's place: smooth-scrolls
+//  so the LAST Contents link clicked on sits centered in the
+//  viewing frame; if nothing was clicked yet, goes to the top.
+// ============================================================
+
+var lastContentsLink = null
+
+function trackContentsClicks() {
+  const body = document.getElementById('article-body')
+  if (!body) return
+  body.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#c-"], a[href^="#toc-"]')
+    if (a) lastContentsLink = a
+  }, true)
+}
+
+function smartBack() {
+  if (lastContentsLink) {
+    lastContentsLink.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    const el = lastContentsLink
+    el.classList.add('contents-flash')
+    setTimeout(() => el.classList.remove('contents-flash'), 1600)
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 }
 
 // ============================================================
